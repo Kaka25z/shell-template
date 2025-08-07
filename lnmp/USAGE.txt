@@ -1,0 +1,69 @@
+=====================================
+LNMP + Discuz! X3.5 自动部署脚本使用说明
+=====================================
+
+一、基本使用
+------------
+1. 下载脚本包并解压
+2. 进入脚本目录: cd lnmp-discuz
+3. 添加执行权限: chmod +x install.sh
+4. 运行安装: ./install.sh -y
+
+二、命令选项
+------------
+./install.sh [选项]
+  -h, --help          显示帮助信息
+  -y, --yes           自动确认所有提示
+  -d, --domain        设置域名
+  -p, --port          设置端口(默认80)
+  --skip-nginx        跳过Nginx安装
+  --skip-php          跳过PHP安装
+  --skip-discuz       跳过Discuz部署
+  --clean             清理临时文件
+
+三、安装后访问
+--------------
+1. 安装向导: http://服务器IP/install/
+2. 查看帮助: http://服务器IP/install_guide.html
+3. PHP信息: http://服务器IP/phpinfo.php
+
+四、重要提示
+------------
+1. 安装完成后必须删除 install 目录
+2. 需要自行准备数据库连接信息
+3. 建议修改默认配置文件权限
+4. 定期备份数据和配置文件
+
+五、常用管理命令
+----------------
+# 服务管理
+systemctl start/stop/restart nginx
+systemctl start/stop/restart php80-php-fpm
+
+# 状态检查
+/opt/lnmp/monitor/check_services.sh
+
+# 验证安装
+./scripts/verify_installation.sh
+
+# 备份网站
+/opt/lnmp/backup/backup_discuz.sh
+
+# 卸载环境
+/opt/lnmp/uninstall.sh
+
+六、故障排除
+------------
+1. 查看安装日志: /var/log/lnmp-discuz-install*.log
+2. 查看Nginx错误: /var/log/nginx/error.log
+3. 查看PHP错误: /var/log/php-fpm/www-error.log
+
+七、技术支持
+------------
+- 查看详细文档: README.md
+- 快速开始指南: QUICK_START.md
+- 项目总结说明: PROJECT_SUMMARY.md
+
+=====================================
+祝您使用愉快！
+=====================================

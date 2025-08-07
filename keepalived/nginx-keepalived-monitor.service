@@ -1,0 +1,31 @@
+[Unit]
+Description=Nginx-Keepalived Monitor Service
+Documentation=https://github.com/yourusername/nginx-keepalived-monitor
+After=network.target
+Wants=network-online.target
+
+[Service]
+Type=simple
+ExecStart=/usr/local/bin/nginx-keepalived-monitor.sh
+Restart=always
+RestartSec=5
+StandardOutput=journal
+StandardError=journal
+SyslogIdentifier=nginx-keepalived-monitor
+User=root
+Group=root
+
+# 安全设置
+PrivateTmp=true
+NoNewPrivileges=true
+ProtectSystem=strict
+ProtectHome=true
+ReadWritePaths=/var/log /var/run
+
+# 资源限制
+LimitNOFILE=1024
+CPUQuota=10%
+MemoryLimit=50M
+
+[Install]
+WantedBy=multi-user.target

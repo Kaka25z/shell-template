@@ -1,0 +1,27 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Welcome to {{TITLE}}</title>
+    <style>
+        body {
+            width: 35em;
+            margin: 0 auto;
+            font-family: Tahoma, Verdana, Arial, sans-serif;
+            text-align: center;
+            padding-top: 100px;
+        }
+        h1 { color: #2c3e50; }
+        p { color: #7f8c8d; }
+        .info { background: #ecf0f1; padding: 20px; border-radius: 5px; margin: 20px 0; }
+        code { background: #34495e; color: #ecf0f1; padding: 2px 5px; border-radius: 3px; }
+    </style>
+</head>
+<body>
+    <h1>Welcome to {{TITLE}}!</h1>
+    <div class="info">
+        <p>This is a default page for your virtual host.</p>
+        <p>Upload your website files to: <code>{{WEB_ROOT}}</code></p>
+        <p><em>Powered by nginx 1.28</em></p>
+    </div>
+</body>
+</html>
